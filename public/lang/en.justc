@@ -1,18 +1,18 @@
-_name = "EN",
+local _name : str = "EN";
 
-text = [
+local text = [
     "Games", "Products", "Terms"
-],
-lists = [
-    [ -- games
+];
+local lists = [
+    [ // games
         {name: "Find The Cats", link: "https://www.roblox.com/games/9201462652/Find-the-cats-Morphs"},
     ],
-    [ -- products
+    [ // products
         {name: "Just an Ultimate Site Tool", link: "https://just.js.org"},
         {name: "JUSTC", link: "https://just.js.org/justc/"},
     ],
-    [ -- terms
+    [ // terms
         {name: "User Agreement", link: "/terms"},
         {name: "Rules for Players", link: "/rules"},
     ],
-].
+];
