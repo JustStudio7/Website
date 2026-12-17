@@ -291,6 +291,9 @@ function App() {
             <Route path='/form/dev' element={<>
               <Hero path='/form/dev' display={loaded2} />
             </>} />
+            <Route path='/account/' element={
+              <></>
+            } />
           </Routes>
           <Navbar display={loaded2} />
           <article style={{display: loaded2 ? '' : 'none'}}>

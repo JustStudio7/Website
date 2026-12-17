@@ -59,7 +59,6 @@ window.addEventListener('load', async function () {
   await Clerk.load();
   Clerk.mountUserButton(userbuttonDiv);
   if (!Clerk.user) {
-    document.getElementById('acc-btn').style.display = 'flex';
     userbuttonDiv.style.display = 'none';
     if (window.location.pathname == '/account/') {
       document.getElementById('accounts').innerHTML = `
@@ -74,7 +73,8 @@ window.addEventListener('load', async function () {
     `;
     const userprofileDiv = document.getElementById('user-profile');
     Clerk.mountUserProfile(userprofileDiv);
-    document.body.classList.add('no-acc-btn');
     OAuth();
+  } else {
+    document.body.classList.add('acc');
   }
 });

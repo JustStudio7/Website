@@ -47,12 +47,15 @@
   z-index: 1;
   overflow-x: hidden;
 }
-#main, footer {
+body, footer {
   background: #6E3BF3;
   background: -webkit-linear-gradient(90deg, rgba(110, 59, 243, 1) 0%, rgba(20, 55, 243, 1) 100%);
   background: -moz-linear-gradient(90deg, rgba(110, 59, 243, 1) 0%, rgba(20, 55, 243, 1) 100%);
   background: linear-gradient(90deg, rgba(110, 59, 243, 1) 0%, rgba(20, 55, 243, 1) 100%);
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#6E3BF3", endColorstr="#1437F3", GradientType=1);
+}
+body {
+  height: 100vh;
 }
 @property --translateX {
   syntax: "<length>";

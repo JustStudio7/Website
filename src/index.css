@@ -58,7 +58,7 @@ h1, h2, h3, h4, h5, h6 {
 	transition: 1s;
 }
 
-* {
+*:not(.cl-popoverBox *):not(.cl-modalContent *) {
   color: var(--light);
 }
 
@@ -73,4 +73,68 @@ h1, h2, h3, h4, h5, h6 {
   .mw594 {
     display: none;
   }
+}
+
+#accounts {
+  position: fixed;
+  z-index: 6;
+  width: 0px;
+  height: 0px;
+  top: 0px;
+}
+#user-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  transition: 700ms;
+  z-index: 7;
+  outline: 2px solid white;
+  border-radius: 50%;
+}
+#user-button button, #user-button button span {
+  width: 42px;
+  height: 42px;
+}
+.cl-popoverBox * {
+  color: var(--purple) !important;
+  font-weight: 500 !important;
+  transition: opacity 300ms;
+}
+.cl-popoverBox span[data-color="inherit"] {
+  font-weight: 700 !important;
+}
+.cl-popoverBox span[data-color="secondary"] {
+  font-weight: 400 !important;
+}
+.cl-popoverBox span[data-color="secondary"]:before {
+  content: '@';
+}
+.cl-popoverBox > div:has(a) {
+  display: none;
+}
+.cl-popoverBox:not(:hover) * {
+  opacity: 0.75;
+  filter: blur(1px);
+}
+.cl-popoverBox {
+  backdrop-filter: blur(2px);
+  border-radius: 16px;
+  z-index: 8 !important;
+}
+.cl-modalBackdrop {
+  backdrop-filter: blur(8px);
+}
+html:has(#user-button:hover) .cl-popoverBox * {
+  opacity: 1 !important;
+  filter: none;
+}
+html:has(.dropdown .trigger:hover) *:has(.cl-popoverBox):not(body) {
+  position: fixed;
+  background: transparent;
+  z-index: -1 !important;
+}
+html:has(.dropdown .trigger:hover) #main {
+  z-index: 2;
 }

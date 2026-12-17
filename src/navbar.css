@@ -86,6 +86,7 @@ nav .navright {
   width: 125px;
   transition: 350ms min-width 700ms;
   position: relative;
+  height: 46px;
 }
 .dropdown .trigger {
   position: relative;
@@ -183,30 +184,29 @@ nav .navright {
   align-items: center;
   justify-content: flex-start;
 }
-.dropdown .trigger ul.buttons li:hover {
+.dropdown .trigger ul.buttons li:hover,
+.dropdown .trigger ul.buttons li:has(a:focus-visible) {
   border-left: 5px solid #6e3bf3;
 }
-.dropdown .trigger ul.buttons li:last-of-type:hover {
+.dropdown .trigger ul.buttons li:last-of-type:hover,
+.dropdown .trigger ul.buttons li:last-of-type:has(a:focus-visible) {
   border-left: 5px solid #1437f3;
 }
-.t-purple .dropdown .trigger ul.buttons li:last-of-type:hover {
-  border-left: 5px solid #6e3bf3;
-}
-.dropdown:hover {
+.dropdown:hover, .dropdown:has(a:focus-visible) {
   min-width: 220px;
   transition: 350ms min-width 0ms;
 }
-.dropdown .trigger:hover span {
+.dropdown .trigger:hover span, .dropdown .trigger:has(a:focus-visible) span {
   border-radius: 24px 24px 0 0;
   transition: 125ms border-radius 125ms, 700ms color 700ms, 350ms min-width 0ms;
   color: #1437f3;
 }
-.dropdown .trigger:hover ul.buttons {
+.dropdown .trigger:hover ul.buttons, .dropdown .trigger:has(a:focus-visible) ul.buttons {
   transform: scaleY(1);
   -webkit-transform: scaleY(1);
   transition: 350ms transform 350ms, 350ms -webkit-transform 350ms;
 }
-.dropdown .trigger:hover ul.buttons a {
+.dropdown .trigger:hover ul.buttons a, .dropdown .trigger:has(a:focus-visible) ul.buttons a {
   opacity: 1;
   transition: 1s opacity 500ms;
 }
@@ -214,11 +214,19 @@ nav .navright {
 .navright {
   translate: -8px 8px;
 }
-.dropdown:has(.trigger:hover)::before {
+.dropdown:has(.trigger:hover)::before, .dropdown:has(a:focus-visible)::before {
   border-bottom-left-radius: 0px;
   border-bottom-right-radius: 0px;
 }
 
 nav *{
   user-select: none;
+}
+
+.acc nav .right {
+  translate: -54px 0px;
+}
+.acc nav {
+  border-bottom-right-radius: 32px;
+  border-top-right-radius: 32px;
 }
