@@ -226,7 +226,7 @@ nav *{
 .acc nav .right {
   translate: -54px 0px;
 }
-.acc nav {
+.acc nav.alternative {
   border-bottom-right-radius: 32px;
   border-top-right-radius: 32px;
 }

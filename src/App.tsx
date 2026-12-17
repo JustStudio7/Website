@@ -392,7 +392,7 @@ function App() {
               } />
               <Route path='/account/' element={
                 <>
-                  <style dangerouslySetInnerHTML={{__html:'#main{overflow-y:hidden;}'}} />
+                  <style dangerouslySetInnerHTML={{__html:'#main{overflow-y:hidden;}nav .right{display:none}#accounts{position:fixed}'}} />
                 </>
               } />
             </Routes>
