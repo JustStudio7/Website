@@ -272,7 +272,8 @@ function App() {
         clearInterval(id);
       }
     }, 1000);
-    document.getElementById('s')!.onclick = () => {
+    const s = document.getElementById('s');
+    if (s != null) s.onclick = () => {
       document.getElementById('main')!.scroll(0, window.innerHeight - 35);
     }
   }, [loaded])
