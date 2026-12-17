@@ -370,6 +370,9 @@ function App() {
                   <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdAaZ-cQWimlbtGWTMKeL4cZc66zfBQu1yJDObiA_uWLsShsQ/viewform?embedded=true" width={window.innerWidth} height={window.innerHeight} frameborder="0" marginheight="0" marginwidth="0">Загрузка…</iframe>
                 </>
               } />
+              <Route path='/account/' element={
+                <></>
+              } />
             </Routes>
             <Footer />
           </article>
