@@ -97,17 +97,29 @@ interface langObject {
 }
 function updContent(langObj : langObject) {
   setTimeout(()=>{
-    for (let i = 0; i < langObj.text.length; i++) {
-      document.getElementById('t' + (i + 1))!.innerText = langObj.text[i];
+    try {
+      for (let i = 0; i < langObj.text.length; i++) {
+        try {
+          document.getElementById('t' + (i + 1))!.innerText = langObj.text[i];
+        } catch (_) {
+          console.error(_);
+        }
+      }
+    } catch (_) {
+      console.error(_);
     }
   }, 0);
   setTimeout(()=>{
-    for (let i = 0; i < langObj.lists.length; i++) {
-      let html = '';
-      for (const item of langObj.lists[i]) {
-        html += `<li><a href="${item.link}" target="_blank">${item.name}</a></li>`;
+    try {
+      for (let i = 0; i < langObj.lists.length; i++) {
+        let html = '';
+        for (const item of langObj.lists[i]) {
+          html += `<li><a href="${item.link}" target="_blank">${item.name}</a></li>`;
+        }
+        document.getElementById('l' + (i + 1))!.innerHTML = html;
       }
-      document.getElementById('l' + (i + 1))!.innerHTML = html;
+    } catch (_) {
+      console.error(_);
     }
   }, 0);
 }
@@ -258,9 +270,13 @@ function App() {
                   document.getElementById('l')?.remove();
                   for (const value of Object.values(obj.links)) {
                     setTimeout(()=>{
-                      const link = document.getElementById('a'+value.id)! as HTMLAnchorElement;
-                      link.href = value.href;
-                      link.target = value.target;
+                      try {
+                        const link = document.getElementById('a'+value.id)! as HTMLAnchorElement;
+                        link.href = value.href;
+                        link.target = value.target;
+                      } catch (_) {
+                        console.error(_);
+                      }
                     },300);
                   }
                 },350);
@@ -375,7 +391,9 @@ function App() {
                 </>
               } />
               <Route path='/account/' element={
-                <></>
+                <>
+                  <style dangerouslySetInnerHTML={{__html:'#main{overflow-y:hidden;}'}} />
+                </>
               } />
             </Routes>
             <Footer />

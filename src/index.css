@@ -58,7 +58,7 @@ h1, h2, h3, h4, h5, h6 {
 	transition: 1s;
 }
 
-*:not(.cl-popoverBox *):not(.cl-modalContent *):not(button) {
+*:not(.cl-popoverBox *):not(.cl-modalContent *):not(button):not(#sign-in *):not(#user-profile *):not(.dropdown *) {
   color: var(--light);
 }
 
@@ -76,8 +76,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #accounts {
+  position: fixed;
   width: 0px;
   height: 0px;
+  z-index: 6;
 }
 #user-button {
   position: absolute;
@@ -134,4 +136,11 @@ html:has(.dropdown .trigger:hover) *:has(.cl-popoverBox):not(body) {
 }
 html:has(.dropdown .trigger:hover) #main {
   z-index: 2;
+}
+#sign-in, #user-profile {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 8;
 }
