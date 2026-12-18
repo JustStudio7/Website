@@ -222,7 +222,13 @@ function App() {
           </div>
         }
         <div className='allowScroll' style={{display: display ? '' : 'none'}} />
-        <button id="s" style={{opacity: display ? 1 : 0}}><svg><use href="/img/icons.svg#icon-arrow" /></svg></button>
+        <button id="s" style={{opacity: display ? 1 : 0}} onClick={()=>{
+          document.getElementById('main')!.scrollTo({
+            top: window.innerHeight - (64 + 16 + 16),
+            left: 0,
+            behavior: 'smooth'
+          });
+        }}><svg><use href="/img/icons.svg#icon-arrow" /></svg></button>
         <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className='loadicon' style={{opacity: display ? 0 : 1}}>
           <g id="SVGRepo_bgCarrier" stroke-width="0"/>
           <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>

@@ -48,6 +48,7 @@ nav .left div:not(.navleft div) {
 }
 nav h2 {
   font-weight: 400;
+  text-decoration: none;
 }
 nav .navleft {
   flex-direction: column;
@@ -229,8 +230,4 @@ nav *{
 .acc nav.alternative {
   border-bottom-right-radius: 32px;
   border-top-right-radius: 32px;
-}
-
-.navright a {
-  text-decoration: none;
 }
