@@ -230,3 +230,7 @@ nav *{
   border-bottom-right-radius: 32px;
   border-top-right-radius: 32px;
 }
+
+.navright a {
+  text-decoration: none;
+}

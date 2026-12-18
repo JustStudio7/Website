@@ -50,9 +50,9 @@ function Navbar({display} : {[key: string]: any}) {
                 {backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)'}
             }>
                 <div className='left'>
-                    <img src={logo} />
+                    <a href="/" target='_self'><img src={logo} /></a>
                     <div className='navleft'>
-                        <h2>JustStudio.</h2>
+                        <a href="/" target='_self'><h2>JustStudio.</h2></a>
                         <div style={{justifyContent: 'flex-start', gap: '4px'}}>
                             <a id='a1'>
                                 <svg><use href="/img/icons.svg#icon-discordwhite" /></svg>
