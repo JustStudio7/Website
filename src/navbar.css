@@ -231,3 +231,7 @@ nav *{
   border-bottom-right-radius: 32px;
   border-top-right-radius: 32px;
 }
+
+.navleft a {
+  text-decoration: none;
+}
