@@ -130,4 +130,6 @@ footer h3::after {
     font-size: 10px;
     padding-right: 8px;
     color: var(--soft-purple) !important;
+    user-select: none;
+    -webkit-user-drag: none;
 }
