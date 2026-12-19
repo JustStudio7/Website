@@ -9,7 +9,7 @@ local lists = [
     ],
     [ // products
         {name: "Just an Ultimate Site Tool", link: "https://just.js.org"},
-        {name: "JUSTC", link: "https://just.js.org/justc/"},
+        {name: "JUSTC", link: "https://justc.is-a.dev/"},
     ],
     [ // terms
         {name: "User Agreement", link: "/terms"},

@@ -1,7 +1,13 @@
+@property --b {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 8px;
+}
+
 .card div {
     height: var(--card-h);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(var(--b));
+    -webkit-backdrop-filter: blur(var(--b));
 }
 
 .card div::before { /* background */
@@ -20,13 +26,15 @@
 }
 .cards:not(.noblur) .card div::before {
     rotate: 2deg;
-    filter: blur(8px) brightness(0.67);
+    filter: blur(var(--b)) brightness(0.67);
+    -webkit-filter: blur(var(--b)) brightness(0.67);
 }
 .card div::after {
     content: var(--desc);
     display: block;
     padding-inline: 16px;
     filter: none !important;
+    -webkit-filter: none !important;
     transition: 300ms;
     text-wrap-style: balance;
     position: absolute;
@@ -38,6 +46,7 @@
     display: block;
     width: var(--card-w);
     filter: saturate(0);
+    -webkit-filter: saturate(0);
     z-index: 2;
 }
 
@@ -53,9 +62,11 @@
     text-align: center;
     scale: 1.1;
     filter: none !important;
+    -webkit-filter: none !important;
 }
 .card:hover h3 {
     mix-blend-mode: exclusion;
+    text-shadow: 0px 4px 5px #ffffff50;
 }
 .card h3:last-of-type {
     mix-blend-mode: overlay !important;
@@ -67,11 +78,13 @@
 
 .card:hover {
     filter: saturate(1);
+    -webkit-filter: saturate(1);
 }
 .card:hover div::before, .card:hover div::after, .card:hover h3 {
     scale: 1;
     filter: blur(0px) brightness(1);
-    rotate: 0deg;
+    -webkit-filter: blur(0px) brightness(1);
+    rotate: 0deg !important;
     animation: rotateLoop 9s ease-in-out infinite;
     transition: scale 100ms, filter 1030ms;
 }
@@ -84,18 +97,44 @@
     0%, 100% {
         transform: rotateX(20deg) rotateY(20deg);
         filter: drop-shadow(-6px 4px 0px var(--cardcol));
+        -webkit-filter: drop-shadow(-6px 4px 0px var(--cardcol));
     }
     10% {
         transform: rotateX(20deg) rotateY(-20deg);
         filter: drop-shadow(6px 8px 0px var(--cardcol2));
+        -webkit-filter: drop-shadow(6px 8px 0px var(--cardcol2));
     }
     50% {
         transform: rotateX(-20deg) rotateY(-20deg);
         filter: drop-shadow(-6px 8px 0px var(--cardcol));
+        -webkit-filter: drop-shadow(-6px 8px 0px var(--cardcol));
     }
     70% {
         transform: rotateX(-20deg) rotateY(20deg);
         filter: drop-shadow(6px 8px 0px var(--cardcol2));
+        -webkit-filter: drop-shadow(6px 8px 0px var(--cardcol2));
+    }
+}
+@-webkit-keyframes rotateLoop {
+    0%, 100% {
+        transform: rotateX(20deg) rotateY(20deg);
+        filter: drop-shadow(-6px 4px 0px var(--cardcol));
+        -webkit-filter: drop-shadow(-6px 4px 0px var(--cardcol));
+    }
+    10% {
+        transform: rotateX(20deg) rotateY(-20deg);
+        filter: drop-shadow(6px 8px 0px var(--cardcol2));
+        -webkit-filter: drop-shadow(6px 8px 0px var(--cardcol2));
+    }
+    50% {
+        transform: rotateX(-20deg) rotateY(-20deg);
+        filter: drop-shadow(-6px 8px 0px var(--cardcol));
+        -webkit-filter: drop-shadow(-6px 8px 0px var(--cardcol));
+    }
+    70% {
+        transform: rotateX(-20deg) rotateY(20deg);
+        filter: drop-shadow(6px 8px 0px var(--cardcol2));
+        -webkit-filter: drop-shadow(6px 8px 0px var(--cardcol2));
     }
 }
 
@@ -117,5 +156,6 @@
 .ftcm:hover div::after {
     opacity: 0;
     filter: blur(1px) !important;
+    -webkit-filter: blur(1px) !important;
     transition: opacity 100ms;
 }

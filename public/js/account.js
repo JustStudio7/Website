@@ -56,25 +56,30 @@ window.addEventListener('load', async function () {
     <div id="user-button"></div>
   `;
   const userbuttonDiv = document.getElementById('user-button');
-  await Clerk.load();
-  Clerk.mountUserButton(userbuttonDiv);
-  if (!Clerk.user) {
-    userbuttonDiv.style.display = 'none';
-    if (window.location.pathname == '/account/') {
+  try {
+    await Clerk.load();
+    Clerk.mountUserButton(userbuttonDiv);
+    if (!Clerk.user) {
+      userbuttonDiv.style.display = 'none';
+      if (window.location.pathname == '/account/') {
+        document.getElementById('accounts').innerHTML = `
+          <div id="sign-in"></div>
+        `;
+        const signInDiv = document.getElementById('sign-in');
+        Clerk.mountSignIn(signInDiv);
+      }
+    } else if (window.location.pathname == '/account/') {
       document.getElementById('accounts').innerHTML = `
-        <div id="sign-in"></div>
+        <div id="user-profile"></div>
       `;
-      const signInDiv = document.getElementById('sign-in');
-      Clerk.mountSignIn(signInDiv);
+      const userprofileDiv = document.getElementById('user-profile');
+      Clerk.mountUserProfile(userprofileDiv);
+      OAuth();
+    } else {
+      document.body.classList.add('acc');
     }
-  } else if (window.location.pathname == '/account/') {
-    document.getElementById('accounts').innerHTML = `
-      <div id="user-profile"></div>
-    `;
-    const userprofileDiv = document.getElementById('user-profile');
-    Clerk.mountUserProfile(userprofileDiv);
-    OAuth();
-  } else {
-    document.body.classList.add('acc');
+  } catch (_) {
+    userbuttonDiv.remove();
+    throw _;
   }
 });

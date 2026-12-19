@@ -20,7 +20,7 @@ body {
   --lz: "Lexend Zetta", sans-serif;
   --scp: "Source Code Pro", monospace;
 
-  --mask: radial-gradient(circle, black 50%, transparent 80%);
+  --mask: radial-gradient(ellipse closest-side, black 60%, transparent 90%);
 
   --card-w: calc(248px * 1.67);
   --card-h: calc(168px * 1.67);
@@ -146,4 +146,8 @@ html:has(.dropdown .trigger:hover) #main {
   left: 50%;
   translate: -50% -50%;
   z-index: 8;
+}
+
+#nav {
+  display: none !important;
 }

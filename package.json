@@ -10,10 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "animejs": "^5.1.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.18.1",
-    "shaders": "^2.5.130"
+    "shaders": "^2.5.135"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

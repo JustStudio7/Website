@@ -19,6 +19,8 @@ import reaver from './assets/reaver.png'
 import kappy from './assets/kappy.webp'
 import pixset from './assets/pixset.png'
 
+import {animate, onScroll} from 'animejs'
+
 declare global {
   interface Window {
     JUSTC_ATTEMPTS?: number;
@@ -139,6 +141,9 @@ interface LoadedObject {
   [key: string]: any;
 }
 
+let runID : number = 0;
+let initialized : boolean = false;
+
 function App() {
   const [loaded, setLoaded] = useState(false);
   const [loaded2, setLoaded2] = useState(false);
@@ -204,21 +209,21 @@ function App() {
               path == '/form/dev' ? devapp :
               path == '/form/mod' ? modapp :
               wide
-            } className='hero' alt='JustStudio.' style={{
+            } className='hero' id='#i1' alt='JustStudio.' style={{
               mixBlendMode: 'overlay', filter: 'blur(32px)', opacity: .2, position: 'absolute'
             }} />
             <img src={
               path == '/form/dev' ? devapp :
               path == '/form/mod' ? modapp :
               wide
-            } className='hero' alt='JustStudio.' style={{
+            } className='hero' id='#i2' alt='JustStudio.' style={{
               mixBlendMode: 'overlay', filter: 'blur(8px)', opacity: .3, position: 'absolute'
             }} />
             <img src={
               path == '/form/dev' ? devapp :
               path == '/form/mod' ? modapp :
               wide
-            } className='hero' alt='JustStudio.' />
+            } className='hero' id='#i3' alt='JustStudio.' />
           </div>
         }
         <div className='allowScroll' style={{display: display ? '' : 'none'}} />
@@ -290,6 +295,50 @@ function App() {
             }, link);
           }
           console.log(obj);
+          const mainEl = document.getElementById('main')!;
+          if (runID++ > 0 && !initialized) {
+            initialized = true;
+            setTimeout(()=>{
+              for (const el of document.querySelectorAll('.card, #t4, #t5, #t6, #i1, #i2, #i3')) {
+                animate('#' + el.id, {
+                  '--b': {
+                    from: '24px',
+                    to: '8px'
+                  },
+                  ease: 'inOutQuad',
+                  autoplay: onScroll({
+                    target: el.parentNode!.parentNode!,
+                    container: mainEl,
+                    repeat: true,
+                    sync: true,
+                  }),
+                  modifier: (n) => {
+                    const rect = el.getBoundingClientRect() || {top: n, height: n};
+                    const center = window.innerHeight / 2;
+                    const elementCenter = rect.top + rect.height / 2;
+                    const distance = Math.abs(elementCenter - center);
+                    const factor = 1 - Math.min(1, Math.max(0,
+                      (distance - (center / 2)) / (center - (center / 2))
+                    ));
+                    return 17 * (1 - factor) + 4 * factor;
+                  },
+                  frameRate: 45
+                });
+              }
+              animate('.cards', {
+                scale: {
+                  from: 1.1,
+                  to: 0.9
+                },
+                ease: 'inOutQuad',
+                autoplay: onScroll({
+                  container: mainEl,
+                  repeat: true,
+                  sync: true,
+                })
+              });
+            }, 12000);
+          }
         });
         clearInterval(id);
       }
@@ -303,6 +352,7 @@ function App() {
   return (
     <BrowserRouter>
       <Suspense fallback={<Loader />}>
+        <Navbar display={loaded2} />
         <div id='main' style={{scrollBehavior: "smooth"}}>
           <Routes>
             <Route path='/' element={<>
@@ -318,7 +368,6 @@ function App() {
               <></>
             } />
           </Routes>
-          <Navbar display={loaded2} />
           <article style={{display: loaded2 ? '' : 'none'}}>
             <Routes>
               <Route path='/' element={
@@ -334,6 +383,7 @@ function App() {
                         color="#d35303"
                         color2="#b34400"
                         className="ftcm"
+                        id="c1"
                       />
                     </div>
                   </div>
@@ -347,6 +397,7 @@ function App() {
                         bgsrc={justc}
                         color="rgb(40, 34, 129)"
                         color2="#4c309c"
+                        id="c2"
                       />
                     </div>
                   </div>
@@ -362,6 +413,7 @@ function App() {
                         color="#ee491f"
                         color2="#e34526"
                         className="kappy"
+                        id="c3"
                       />
                       <Card 
                         title="Reaver.Entertainment"
@@ -370,6 +422,7 @@ function App() {
                         bgsrc={reaver}
                         color="#1b1b1b"
                         color2="#111111"
+                        id="c4"
                       />
                       <Card 
                         title="Pixset Studio"
@@ -379,6 +432,7 @@ function App() {
                         color="#1b1b1b"
                         color2="#111111"
                         className="pixset"
+                        id="c5"
                       />
                     </div>
                   </div>
