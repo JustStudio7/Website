@@ -133,3 +133,10 @@ footer h3::after {
     user-select: none;
     -webkit-user-drag: none;
 }
+.footerhide {
+    opacity: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    cursor: default;
+}
