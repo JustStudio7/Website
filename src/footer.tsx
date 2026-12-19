@@ -27,6 +27,7 @@ function Footer() {
                         {/* @ts-ignore */}
                         <h3 style={{'--ad': 1}}>Games</h3>
                         <a href="https://www.roblox.com/games/9201462652/Find-the-cats-Morphs" target='_blank'>Find the Cats</a>
+                        <hr style={{marginTop: '62px', opacity:.1}} />
                     </div>
                     <VisualSeparator id='2' />
                     <div className='section' id='fs2'>
@@ -34,25 +35,28 @@ function Footer() {
                         <h3 style={{'--ad': 2}}>Products</h3>
                         <a href="https://just.js.org/" target='_blank'>Just an Ultimate Site Tool</a>
                         <a href="https://justc.is-a.dev/" target='_blank'>JUSTC</a>
+                        <hr style={{marginTop: '35px', opacity:.1}} />
                     </div>
                     <VisualSeparator id='3' />
                     <div className='section' id='fs3'>
                         {/* @ts-ignore */}
-                        <h3 style={{'--ad': 3}}>Connect</h3>
-                        <a href="/r/discord" target='_blank'>Discord Server</a>
-                        <a href="/r/github" target='_blank'>GitHub Organization</a>
-                        <a href="/r/roblox" target='_blank'>Roblox Community</a>
-                        <hr style={{marginTop: '16px'}} />
-                        <a href="mailto:support@juststudio.is-a.dev" target='_blank'><small>support@juststudio.is-a.dev</small></a>
+                        <h3 style={{'--ad': 3}}>Services</h3>
+                        <a href="/accounts/" target='_self'>Accounts</a>
+                        <a href="/trust/" target='_self'>Trust</a>
+                        <hr style={{marginTop: '35px', opacity:.1}} />
+                        {/* @ts-ignore */}
+                        <h3 style={{'--ad': 3}}>Terms</h3>
+                        <a href="/terms/" target='_self'>Terms of Service</a>
+                        <a href="/privacy/" target='_self'>Privacy Policy</a>
                     </div>
                     <VisualSeparator id='4' />
                     <div className='section' id='fs4'>
                         {/* @ts-ignore */}
-                        <h3 style={{'--ad': 3}}>Connect</h3>
+                        <h3 style={{'--ad': 4}}>Connect</h3>
                         <a href="/r/discord" target='_blank'>Discord Server</a>
                         <a href="/r/github" target='_blank'>GitHub Organization</a>
                         <a href="/r/roblox" target='_blank'>Roblox Community</a>
-                        <hr style={{marginTop: '16px'}} />
+                        <hr style={{marginTop: '8px'}} />
                         <a href="mailto:support@juststudio.is-a.dev" target='_blank'><small>support@juststudio.is-a.dev</small></a>
                     </div>
                     <div />
