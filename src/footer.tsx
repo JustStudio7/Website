@@ -41,7 +41,7 @@ function Footer() {
                     <div className='section' id='fs3'>
                         {/* @ts-ignore */}
                         <h3 style={{'--ad': 3}}>Services</h3>
-                        <a href="/accounts/" target='_self'>Accounts</a>
+                        <a href="/account/" target='_self'>Accounts</a>
                         <a href="/trust/" target='_self' className='footerhide'>Trust</a>
                         <hr style={{marginTop: '35px', opacity:.1}} />
                         {/* @ts-ignore */}
