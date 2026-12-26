@@ -367,6 +367,11 @@ function App() {
             <Route path='/account/' element={
               <></>
             } />
+            <Route path='*' element={<>
+              <h1 className='heroh1'>404</h1>
+              <h2 className='heroh2'>Not Found!</h2>
+              <style dangerouslySetInnerHTML={{__html: '#main{overflow:hidden}article{margin-top:0px;position:fixed;bottom:0px;width:100vw;}'}} />
+            </>} />
           </Routes>
           <article style={{display: loaded2 ? '' : 'none'}}>
             <Routes>

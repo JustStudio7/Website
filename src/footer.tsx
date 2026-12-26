@@ -41,13 +41,13 @@ function Footer() {
                     <div className='section' id='fs3'>
                         {/* @ts-ignore */}
                         <h3 style={{'--ad': 3}}>Services</h3>
-                        <a href="/account/" target='_self'>Accounts</a>
-                        <a href="/trust/" target='_self' className='footerhide'>Trust</a>
+                        <a href="/account" target='_self'>Accounts</a>
+                        <a href="/trust" target='_self' className='footerhide'>Trust</a>
                         <hr style={{marginTop: '35px', opacity:.1}} />
                         {/* @ts-ignore */}
                         <h3 style={{'--ad': 3}} className='footerhide'>Terms</h3>
-                        <a href="/terms/" target='_self' className='footerhide'>Terms of Service</a>
-                        <a href="/privacy/" target='_self' className='footerhide'>Privacy Policy</a>
+                        <a href="/terms" target='_self' className='footerhide'>Terms of Service</a>
+                        <a href="/privacy" target='_self' className='footerhide'>Privacy Policy</a>
                     </div>
                     <VisualSeparator id='4' />
                     <div className='section' id='fs4'>

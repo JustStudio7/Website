@@ -384,3 +384,17 @@ article div:hover h1::after, footer h3:not(.name)::after {
   filter: blur(calc(var(--b) - 8px));
   -webkit-filter: blur(calc(var(--b) - 8px));
 }
+
+.heroh1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -100%;
+  font-size: 64px;
+}
+.heroh2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% 0%;
+}
