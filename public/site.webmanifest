@@ -3,5 +3,16 @@
  "icons":[{"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}],
  "theme_color":"#6e3bf3","background_color":"#2f1671",
  "display_override":["fullscreen","minimal-ui"],
- "display":"standalone","orientation":"natural","categories":["utilities","productivity","games"]
+ "display":"standalone","orientation":"natural","categories":["utilities","productivity","games"],
+ "scope":"https://juststudio.is-a.dev","scope_extensions":[
+  {"type":"origin","origin":"https://accounts.juststudio.is-a.dev"},
+  {"type":"origin","origin":"https://clerk.juststudio.is-a.dev"},
+  {"type":"origin","origin":"https://js.is-a.dev"},
+  {"type":"origin","origin":"https://just.is-a.dev"},
+  {"type":"origin","origin":"https://just.js.org"},
+  {"type":"origin","origin":"https://justc.is-a.dev"},
+  {"type":"origin","origin":"https://api.justc.is-a.dev"},
+  {"type":"origin","origin":"https://registry.justc.is-a.dev"},
+  {"type":"origin","origin":"https://cert.justc.is-a.dev"}
+ ]
 }
