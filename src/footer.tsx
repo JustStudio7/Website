@@ -19,7 +19,7 @@ function Footer() {
                 <div style={{translate: 'calc(180px + 48px) 16px', zIndex: 2}}>
                     <h3 className='name'>JustStudio.</h3>
                     <strong style={{translate: '0px -16px'}}>a System Development Studio</strong>
-                    <small style={{bottom: '32px', position: 'absolute'}}><hr />&copy; 2020-{currentYear} JustStudio.<br />All rights reserved.<hr />The source code of this website is licensed under the MIT License,<br />&copy; 2024-2026 JustStudio.<hr/><small>The dot in "JustStudio." is part of the name.</small></small>
+                    <small style={{bottom: '32px', position: 'absolute'}}><hr />&copy; 2020-{currentYear} JustStudio.<br />All rights reserved.<hr />The source code of this website is licensed under the MIT License,<br />&copy; 2024-{currentYear} JustStudio.<hr/><small>The dot in "JustStudio." is part of the name.</small></small>
                 </div>
                 <div style={{flexDirection: 'row', translate: '-32px 16px'}}>
                     <VisualSeparator id='1' />

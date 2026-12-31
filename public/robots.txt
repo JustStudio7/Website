@@ -1,7 +1,7 @@
-# This file created by JustStudio.
-# © 2024-2026 JustStudio. <https://juststudio.is-a.dev>
+# This file was created by JustStudio.
+# © 2024-2027 JustStudio. <https://juststudio.is-a.dev>
 #
-# Last Updated: (MM/DD/YYYY) 06/14/2026
+# Last Updated: (MM/DD/YYYY) 01/01/2027
 
 User-agent: *
 Disallow: /data/
